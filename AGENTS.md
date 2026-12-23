@@ -22,6 +22,11 @@ If a tool is listed below, it works — the note is about how, not whether.
    npm run typecheck && npm run build
    ```
 
+5. **Finished files go to QuickShare.** Do not hand Cameron only a
+   link or a local path. Put every finished file (video, image, doc)
+   into QuickShare so he can approve it and send it to his phone.
+   Then tell him the file name is in QuickShare and ready to approve.
+
 ---
 
 ## 1. The site
