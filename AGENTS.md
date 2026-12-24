@@ -360,3 +360,25 @@ integration is wrong.
 - **Screenshots need a visible window.** A minimised app still serves the page
   but refuses capture; verify through the DOM and computed styles instead of
   claiming a visual check you did not do.
+
+---
+
+## 8. Student developer pack (use before paid tools)
+
+Cameron has the GitHub Student Developer Pack. Prefer these before paying for a service or spinning up billable infrastructure. Tell him before spending a credit or starting something billable.
+
+- **Azure** — $100 credit, 25+ services. VMs, Postgres, Functions, App Service, storage, deploy pipelines. The credit expires; do not leave idle resources running. GPU quota needs a separate request and most regions refuse students.
+- **GitHub Copilot Student** — frontier models in the editor, unlimited completions. Uses auto model selection and has a monthly AI credit cap with no rollover.
+- **GitHub Codespaces Pro** — 4-core cloud dev machine. Opens from any laptop or a school Chromebook.
+- **JetBrains all-products** — IntelliJ Ultimate, PyCharm Pro, DataGrip, Rider, WebStorm, GoLand. Needs yearly re-verification.
+- **Heroku** — $13/mo for 24 months ($312). Use for an always-on process and Postgres.
+- **LocalStack** — licensed AWS emulator on localhost. S3, Lambda, SQS, DynamoDB, API Gateway with no AWS account and no bill. Use it for all AWS testing.
+- **Deepnote Team** — unlimited basic machines (2 vCPU, 5 GB RAM) plus warehouse integrations. Use for parallel notebooks.
+- **MongoDB Atlas** — $50 credit plus a free certification exam.
+- **1Password (2 years + Developer Tools)** — store API keys here or in env vars. Never write secrets in files, commits or logs. Use CLI secret injection and service accounts.
+- **Datadog Pro** (10 servers, 2 years) or **New Relic** (free, about $300/mo nominal) — pick one for monitoring.
+- **Clerk Pro** — auth, user management, B2B orgs and billing hooks. Use it instead of hand-rolled auth.
+- **Requestly Pro** — intercept, mock and rewrite requests for debugging.
+- **Termius Pro** — SSH from phone and desktop with synced keys.
+
+**Key rules.** Never print a key. If a key is being rotated (TruffleTrade key rotation started 2026-12-24), stop using the old value and read the current one from the deployment env. Keep keys in GitHub or Vercel env vars, never in code.
