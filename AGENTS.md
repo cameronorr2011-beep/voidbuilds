@@ -26,6 +26,8 @@ If a tool is listed below, it works — the note is about how, not whether.
    link or a local path. Put every finished file (video, image, doc)
    into QuickShare so he can approve it and send it to his phone.
    Then tell him the file name is in QuickShare and ready to approve.
+   This includes every Instagram video from the Prompt Theory chats:
+   finished reels go to QuickShare, never only a link.
 
 ---
 
@@ -382,3 +384,108 @@ Cameron has the GitHub Student Developer Pack. Prefer these before paying for a 
 - **Termius Pro** — SSH from phone and desktop with synced keys.
 
 **Key rules.** Never print a key. If a key is being rotated (TruffleTrade key rotation started 2026-12-24), stop using the old value and read the current one from the deployment env. Keep keys in GitHub or Vercel env vars, never in code.
+---
+
+## 9. OmniRush CLI — super subagent
+
+OmniRush is a free coding-agent CLI with frontier models (GPT 6 Astra by
+default, GPT 6.1 Sol, GPT 6 Sol, Claude Opus 5.5, Kimi K3.1 Pro). Use it as a
+**super subagent**: hand it one big, self-contained job in a folder and let it
+work without using this agent's own session.
+
+- Install: `npm i -g omnirush@latest` (needs Node.js 22.19 or newer).
+- Sign in: `omnirush login`, then approve the device code in the browser at
+  `https://omnirush.ai/console`. One account works for the app and the CLI.
+  Cameron's account is purplegalaxytomato@yahoo.com.
+- Run: `omnirush` in a project folder for an interactive session,
+  `omnirush -p "<prompt>"` for a one-shot task, `--continue` to resume.
+  Inside the session: `/subagents` (model the sub-agents use), `/status`.
+- Check the setup with `omnirush doctor`. Without a sandbox backend
+  (bubblewrap, Podman or Docker) the session runs directly on the machine.
+- Free: a daily token allowance that refills at 00:00 UTC under a weekly cap.
+  No card. OmniRush may use sessions to train its models, so never give it
+  secrets, keys or code that must stay private.
+- Known outage (2026-12-25): `omnirush -p` answered "OmniRush is under
+  maintenance until further notice." Retry before blaming the install.
+- Give it a clear folder and a command that proves the job is done. Check its
+  output before trusting it.
+---
+
+## 10. Multi-agent orchestration (Gwarden + OmniRush)
+
+Two layers. **Gwarden** is the model layer: one API key and one
+OpenAI/Anthropic-compatible endpoint (`https://gwarden.su/v1`) for about 96
+models, with tool calling and context up to 1M tokens. Free promo models at
+the time of writing: DeepSeek V4.1 Flash and Gemini 4 Argon. Backup endpoints:
+`https://boost.gwarden.su/v1`, `https://dev.gwarden.su/v1`,
+`https://emergency.gwarden.su/v1`. The key lives in `GWARDEN_API_KEY`; never
+write it in a file or commit. Cameron's signup/referral link:
+https://gwarden.su/cabinet?ref=QBYQ9ESLS4
+
+**OmniRush** is the worker layer: `omnirush -p "<job>"`,
+`-m <model>:<effort>`, piped input, `--continue`. Inside a session:
+`/subagents`, `/tasks`, `/review`, `/fix`.
+
+### Roles and routing
+
+| Job | Who | Why |
+| --- | --- | --- |
+| Renames, extraction, formatting, one-line summaries, commit messages | Gwarden free or cheap model, called from a script | Free, fast |
+| First drafts of docs, tests and sections | OmniRush with a cheap model and low effort | Uses the free daily allowance |
+| Hard architecture, tricky bugs, final review | Claude Code, Codex or a frontier model | Best judgment |
+| One big self-contained job in a folder | OmniRush one-shot, or `/subagents` | Keeps it out of the main session |
+| Parallel independent edits | OmniRush `/tasks`, or separate Freebuff chats | Run at the same time |
+
+Rules:
+
+- One writer per file at a time. Do not point two agents at the same file.
+- Agents share state through files (`AGENT-INBOX.md`, `AGENT-LOG.md`, output
+  files in `studio-out/`), not through chat history.
+- Never give OmniRush or another external agent secrets, keys or private code.
+  It may train on sessions.
+- Check the output of another agent before trusting it or reporting it as done.
+- Ask Cameron before spending a credit or using a paid endpoint.
+
+### Workflow 1 — two-model review before commit
+
+```bash
+# 1. Reviewer A: different model from the one that wrote the change
+git diff | omnirush -p "Review this diff for real bugs only. One per line." \
+  > studio-out/review-a.md
+
+# 2. Reviewer B: a different vendor's model keeps the real bugs and fixes them
+{ git diff; echo; cat studio-out/review-a.md; } | omnirush -m <other-model>:high \
+  -p "Part one is a git diff; part two is a first reviewer's list. Keep only real bugs, fix them, then run npm run typecheck && npm run build."
+```
+
+Pick `<other-model>` from the list `/subagents` shows, not the model that wrote
+the diff.
+
+### Workflow 2 — Gwarden helper for cheap bulk calls
+
+```bash
+#!/usr/bin/env bash
+# tools/agents/gw.sh <model> "<prompt>"  - one cheap call through Gwarden
+set -euo pipefail
+: "${GWARDEN_API_KEY:?set GWARDEN_API_KEY in your environment}"
+curl -s https://gwarden.su/v1/chat/completions \
+  -H "Authorization: Bearer $GWARDEN_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d "$(jq -n --arg m "$1" --arg p "$2" \
+      '{model:$m, messages:[{role:"user", content:$p}]}')" \
+  | jq -r '.choices[0].message.content'
+```
+
+Bulk example:
+
+```bash
+for f in content/*.md; do
+  tools/agents/gw.sh deepseek-v4.1-flash "Summarise in one line: $(cat "$f")"
+done
+```
+
+Model ids must match Gwarden's current catalog; the free ones change. Swap the
+endpoint to a backup URL if the main one is slow.
+
+Known outage (2026-12-25): OmniRush answers "under maintenance until further
+notice". Test the scripts once it clears.
