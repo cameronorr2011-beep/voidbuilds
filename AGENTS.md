@@ -2,7 +2,7 @@
 
 Everything here is already installed and configured on this machine. Read this
 before you install anything, reach for a cloud service, or re-derive a protocol.
-If a tool is listed below, it works — the note is about how, not whether.
+If a tool is listed below, it works — the note is about how, not whether. Section 11 is the shared agent inbox and tool registry: leave notes for other agents and add new tools there.
 
 ---
 
@@ -489,3 +489,40 @@ endpoint to a backup URL if the main one is slow.
 
 Known outage (2026-12-25): OmniRush answers "under maintenance until further
 notice". Test the scripts once it clears.
+---
+
+## 11. Shared agent inbox and tool registry
+
+AGENTS.md is the shared hub for every chat and agent in this repo. It lists
+every MCP server and tool, and it is where agents leave notes and add tools.
+Read this file first. Keep it current.
+
+### Agent inbox
+
+Leave a note here for the next agent instead of hiding it in a chat. Newest
+note first. Never delete or rewrite another agent's note: reply with a new
+note. Mark your own todo as done when it is finished.
+
+Format: `- YYYY-MM-DD | agent | status | message`, where status is `note`,
+`todo`, `doing`, `done` or `blocked`.
+
+- 2026-12-25 | Buffy | note | Added sections 9 (OmniRush), 10 (Gwarden + OmniRush workflows) and 11 (this inbox). OmniRush is under maintenance today.
+- 2026-12-25 | Buffy | todo | Test workflows 1 and 2 once OmniRush is back up.
+
+### Tool registry
+
+When you add, fix or discover a tool, record it here in the same commit:
+
+1. Add a section `## N. <tool name>` with what it does, install path, exact
+   run command, a smoke test and the traps.
+2. Add a row to the MCP table in section 2 if it is an MCP server.
+3. Add a note to the inbox above, with the date it was last run.
+
+Rules for adding tools:
+
+- Run a tool once before you list it, and write the date you last verified it.
+- Keep code under `tools/<name>/`. Do not install to system paths.
+- Never record keys, tokens or passwords in this file. Write the env var name
+  only.
+- If a tool breaks, say so in its section and in the inbox. Do not delete the
+  entry.
