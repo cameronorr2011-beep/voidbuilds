@@ -277,7 +277,7 @@ transparent proxy `call` with `{target, method, args}` where target is one of
 - Output paths are restricted to `C:\Users\Cameron\Movies`; media roots to
   `C:\Users\Cameron`. `SetRenderSettings` outside those roots is rejected.
 - Image sequences import as one clip via a printf pattern:
-  `ImportMedia([{"FilePath": ".../f%04d.png", "StartIndex": 0, "EndIndex": 1439}])`.
+  `ImportMedia([[{"FilePath": ".../f%04d.png", "StartIndex": 0, "EndIndex": 1439}]])`.
   A plain path imports a **single still**.
 - `ImportMedia` with dict-form clip infos returns `null` on this build. Use the
   sequence form above, or the plain-string form for single files.
