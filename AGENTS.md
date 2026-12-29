@@ -190,7 +190,7 @@ node tools/motion/encode.mjs "C:/Users/Cameron/Movies/void-orb.mp4" void-orb --f
   a poly curve sampled from the parametric equation and bevelled.
 - A (2,3) knot maps onto itself every 120°, so the loop turns by exactly one
   third. That is what makes the GIF wrap with no visible seam.
-- Blender resolves a *relative* output path against `C:\`, not the project.
+- Blender resolves a *relative* output path against `C:\\`, not the project.
   Always pass an absolute path.
 
 **Which file is used where.** `void-orb.gif` is the 3D element (it animates with
@@ -277,7 +277,7 @@ transparent proxy `call` with `{target, method, args}` where target is one of
 - Output paths are restricted to `C:\Users\Cameron\Movies`; media roots to
   `C:\Users\Cameron`. `SetRenderSettings` outside those roots is rejected.
 - Image sequences import as one clip via a printf pattern:
-  `ImportMedia([[{"FilePath": ".../f%04d.png", "StartIndex": 0, "EndIndex": 1439}]])`.
+  `ImportMedia([[-D{"FilePath": ".../f%04d.png", "StartIndex": 0, "EndIndex": 1439}]])`.
   A plain path imports a **single still**.
 - `ImportMedia` with dict-form clip infos returns `null` on this build. Use the
   sequence form above, or the plain-string form for single files.
@@ -777,3 +777,38 @@ Method, in order:
    track name, artist, where it came from, and the exact timestamp of the drop
    or swell to cut on.
 5. **Never claim a track is trending without checking it that day.**
+
+---
+
+## 18. Hyperrealism tools for images and video (added 2026-12-29)
+
+Goal: when a video or image shot must look photographic and real
+(hyperrealistic), pick the strongest tool, not a flat or cartoon look.
+
+Tools Cameron picked (2026-12-29). All are free and open, with no paid API key:
+
+1. **Blender MCP** (`github.com/ahujasid/mcp-for-blender`, about 42k stars):
+   lets an agent build, light and render Blender scenes directly. Use it with
+   Blender Cycles, HDRI world lighting, PBR materials from the 4.5 GB asset
+   library (sections 14 and 15), real depth of field, motion blur, and 256 or
+   more samples with denoise. Best for controllable 3D worlds: rooms, beds,
+   farms, reactors, product shots. Render on a Kaggle T4 GPU when one is
+   available.
+2. **ComfyUI MCP** (`github.com/artokun/comfyui-mcp`): local-first MCP server
+   that drives ComfyUI, for Flux and other open image and video models. Best
+   for texture passes, stills, inpainting and image-to-video.
+3. **Open-Higgsfield** (`github.com/synvia-corp/Open-Higgsfield`): free open
+   studio with 240+ image, video and audio models, as a Higgsfield-style tool.
+   Use it only where it runs free.
+4. **No paid keys.** Do not use the paid Higgsfield API, or any tool that needs
+   a key, unless Cameron gives one. He said no to Virlo.
+
+Rules for hyperrealism:
+
+- **Real motion in every shot.** No static image with a 2D pan called "3D".
+- **Check every shot for a fake look:** floating objects, wrong scale, plastic
+  skin, broken physics, blurry text. Fix and re-render.
+- **Photographic finish:** film grain, soft bloom, real lens depth of field and
+  photographic light. No cartoon, no flat illustration.
+- **Record it.** Put the shot list, tools used, samples and render times in
+  that video's `README.md`.
