@@ -653,3 +653,92 @@ Run `agnix` on this file after a big edit to catch broken rules or headings.
 | heartlib | HeartMuLa/heartlib | Song generation, covers, transcription |
 
 Use ACE-Step 1.5 before a hosted music API for video beds.
+
+---
+
+## 14. Assets for 2D and 3D work (added 2026-12-28)
+
+Pick real assets over AI-made ones. They look better and cost nothing.
+
+- **Free asset library (the 4 GB one).** `website` repo `tools/asset-library/`
+  (manifest, README, `download.ps1`, `download-linux.mjs`). Full tier is 4.47 GB
+  on disk before unzipping: 237 files of CC0 HDRIs, PBR textures, 3D models,
+  Pexels clips, Freesound SFX, Incompetech music and NASA stills. On CameronPC
+  it sits in `C:\Assets`. In a cloud chat download the full tier into the
+  workspace first (`.assets/`, not committed); it takes a few minutes. Each
+  cloud chat has a clean machine and must pull its own copy.
+- **Renderpeople free 3D people** (`renderpeople.com/free-3d-people`): scanned
+  photoreal people, rigged or posed, free for commercial renders under their
+  terms. Best free source for realistic people. 8K textures.
+- **MakeHuman + MPFB2** (`static.makehumancommunity.org`, CC0): generate any
+  realistic human shape, skin, hair, teeth and clothes. Asset packs are CC0.
+  Use when one person is not enough.
+- **Poly Haven furniture** (`polyhaven.com/models/furniture`): about 83 CC0
+  chairs, tables, sofas and beds with PBR textures, no login needed. Add the
+  whole furniture set to the library.
+- **Sketchfab free filter**: CC0 / CC-BY pieces only, when an exact object is
+  missing. Check the licence on each model before use.
+- **Making a new object from one photo**: Hunyuan3D-2 or TRELLIS on a Kaggle
+  GPU. Good for props, weak for faces; scan people, do not generate them.
+- **3D plugins already picked:** see sections 12 and 13. Use `orr-studio` for
+  cut-and-grade, `blender-skills` for Blender, `sculta` for fast 3D motion
+  tests, and `OpenMontage` for prompt-to-video.
+
+## 15. 2D work: scripts, hooks, voices, images (added 2026-12-28)
+
+### Script, hooks and attention (read before writing a script)
+
+| Skill | Repo | Use |
+| --- | --- | --- |
+| reel-runbook | opus-pro/reel-runbook | Hook-first scripts and frame-by-frame review of a finished short |
+| shortform-video-script-builder-agent-skill | dungnotnull/shortform-video-script-builder-agent-skill | Scores hook strength, retention curve, payoff, shareability |
+| youtube-agent-skill | 3ilanmer/youtube-agent-skill (also Jakeschincariol copy) | 21 hook formulas, `hookscore.py`, retention reader, Shorts cutter, title and thumbnail lint |
+| claude-video-editing-god-mode | F0rger123/claude-video-editing-god-mode | `short-form-retention` skill: pattern interrupts every few seconds, loop endings |
+| skills | ericmjl/skills | `video-script-writing`: open loops, hook tests, pacing, cut rhythm |
+| skills | social-media-skills/skills | `short-form-video-script`: the WATCH framework |
+
+Rules to follow on every short: win the first 1 to 3 seconds, one idea per video,
+open a loop and close it last, pattern interrupt every few seconds, write the
+sound-off version first, then the spoken script. Use `reel-runbook` or the
+`youtube-agent-skill` hook score on a script before it goes to voice.
+
+### Voices and TTS (free, check the weights licence)
+
+| Model | Licence | Notes |
+| --- | --- | --- |
+| Kokoro-82M | Apache-2.0 | 54 voices, 8 languages, runs on CPU. Default narration model |
+| Qwen3-TTS | Apache-2.0 | Clones a voice from about 3 s, 10 languages. Commercial use OK |
+| VoxCPM2 | Apache-2.0 | Studio quality 48 kHz, about 8 GB VRAM, on a Kaggle GPU |
+| KittenTTS 2 nano | Apache-2.0 | Tiny CPU model, offline |
+| ZONOS3-Mini | Apache-2.0 | 43 languages, clones from up to 60 s |
+| Piper | GPL engine | Offline and edge; check each voice's terms |
+| edge-tts | free service | Already in `studio/`. Check its terms before commercial use |
+| F5-TTS, XTTS-v2, Dia, VibeVoice | non-commercial or research terms | Do not use in paid or monetized videos |
+| Chatterbox | MIT, retired August 2026 | Archived, no support |
+
+### 2D motion and code renderers
+
+| Tool | Licence | Use |
+| --- | --- | --- |
+| Remotion | free for individuals and up to 3 people | React scenes and batch renders; already installed |
+| HyperFrames | Apache-2.0 | HTML, CSS and JS to video; `npx hyperframes init` |
+| Motion Canvas | MIT | TypeScript vector explainers timed to a voice-over |
+| Revideo | MIT | Motion Canvas style scenes rendered from a headless server |
+| Manim (Community) | MIT | Math and science diagrams |
+| Lottie | MIT | Vector loops exported from After Effects |
+
+### 2D generation, cutouts and clean-up
+
+- Image generation on a Kaggle GPU through ComfyUI: SDXL and FLUX.1 schnell.
+- `rembg` or BiRefNet for cutouts, Real-ESRGAN for upscaling, IOPaint for
+  removing objects and text from a photo.
+- Generate at low resolution for drafts, final frames at 1080 wide.
+
+### Efficiency
+
+- Auto-Editor cuts silence and filler words from a voice track.
+- `faster-whisper` writes captions and timings; it is already in `studio/`.
+- On Kaggle GPU: use GGUF quantised weights, TeaCache or SageAttention for
+  faster diffusion, and stop the session when the render is done.
+- Before spending hours on a script, ask a free Gwarden model to score the hook
+  and the retention curve.
