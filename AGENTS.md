@@ -742,3 +742,38 @@ sound-off version first, then the spoken script. Use `reel-runbook` or the
   faster diffusion, and stop the session when the render is done.
 - Before spending hours on a script, ask a free Gwarden model to score the hook
   and the retention curve.
+
+## 16. Picking popular music for short videos (added 2026-12-29)
+
+Goal: any agent making an Instagram Reel, TikTok, YouTube Short or ad for
+Cameron must pick background music that is both popular right now and fits the
+video's mood, instead of guessing.
+
+Music Cameron actually likes for this: trending cinematic film-score sounds on
+Instagram, for example the Oppenheimer score ("Can You Hear The Music"),
+Blade Runner 2049 ("2049", "Mesa"), "Death of a Bluebird", Interstellar
+("Cornfield Chase"), Inception ("Time"), "Experience" by Ludovico Einaudi. He
+rejected royalty-free soundalike tracks for the Freebuff ad, so do not swap a
+trending score for a stock track unless he agrees.
+
+Method, in order:
+
+1. **Find what is rising in the niche right now.** Tools: the Virlo MCP plugin
+   (`Virlo-AI/Virlo-Agent-Plugin`, remote MCP at `dev.virlo.ai`, needs
+   `VIRLO_API_KEY`, paid credits; shows trending sounds and hashtags on TikTok,
+   YouTube Shorts and Instagram Reels, and why a video went viral); TikTok
+   Creative Center trending sounds; YouTube Music charts; the Instagram in-app
+   audio list (search by track name).
+2. **Check the mood arc of the video:** hook, build, peak, ending. Pick a sound
+   whose drop or swell lands on the biggest visual moment. For a 45 to 75 s ad,
+   aim for the swell around 15 s.
+3. **Check licensing before putting any audio in an exported file.** Film scores
+   and chart songs are copyrighted. For organic Instagram or TikTok posts, use
+   the track from the platform's own audio library when posting, so it stays
+   licensed and nothing gets muted. For paid ads or files exported with the
+   music baked in, only use cleared or licensed audio, or get Cameron's OK on
+   the risk.
+4. **Record the choice.** In `script.md` or `README.md` of the video, write the
+   track name, artist, where it came from, and the exact timestamp of the drop
+   or swell to cut on.
+5. **Never claim a track is trending without checking it that day.**
