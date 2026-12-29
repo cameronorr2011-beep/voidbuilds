@@ -190,7 +190,7 @@ node tools/motion/encode.mjs "C:/Users/Cameron/Movies/void-orb.mp4" void-orb --f
   a poly curve sampled from the parametric equation and bevelled.
 - A (2,3) knot maps onto itself every 120°, so the loop turns by exactly one
   third. That is what makes the GIF wrap with no visible seam.
-- Blender resolves a *relative* output path against `C:\\`, not the project.
+- Blender resolves a *relative* output path against `C:\`, not the project.
   Always pass an absolute path.
 
 **Which file is used where.** `void-orb.gif` is the 3D element (it animates with
@@ -277,7 +277,7 @@ transparent proxy `call` with `{target, method, args}` where target is one of
 - Output paths are restricted to `C:\Users\Cameron\Movies`; media roots to
   `C:\Users\Cameron`. `SetRenderSettings` outside those roots is rejected.
 - Image sequences import as one clip via a printf pattern:
-  `ImportMedia([{"FilePath": ".../f%04d.png", "StartIndex": 0, "EndIndex": 1439}])`.
+  `ImportMedia([[{"FilePath": ".../f%04d.png", "StartIndex": 0, "EndIndex": 1439}]])`.
   A plain path imports a **single still**.
 - `ImportMedia` with dict-form clip infos returns `null` on this build. Use the
   sequence form above, or the plain-string form for single files.
