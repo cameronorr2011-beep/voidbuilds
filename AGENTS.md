@@ -837,6 +837,13 @@ Notes:
 - **CPU renders are the last resort.** Few samples plus denoise gives blurred,
   plastic-looking results. Use a GPU fallback before you ship a CPU render.
 
+CameronPC Linux (WSL Ubuntu): no NVIDIA GPU. The machine has Intel Iris Xe
+integrated graphics, so CUDA, `nvidia-smi` and OptiX do not exist there.
+Never install NVIDIA drivers on it. On CameronPC Linux, use the CPU only for
+light work (ffmpeg, python, Blender CPU scenes). Run every GPU render, model
+training and heavy 3D job in the cloud, on Google Colab GPU (preferred) or
+Kaggle GPU. For NeuroML training use Kaggle, not Colab.
+
 ---
 
 ## 18. Hyperrealism tools for images and video (added 2026-12-29)
