@@ -4,6 +4,8 @@ Everything here is already installed and configured on this machine. Read this
 before you install anything, reach for a cloud service, or re-derive a protocol.
 If a tool is listed below, it works — the note is about how, not whether. Section 11 is the shared agent inbox and tool registry: leave notes for other agents and add new tools there.
 
+**Buffy 2.0 autonomy layer:** the rules for what Buffy may do alone, what needs Cameron's yes, and how it runs on Freebuff live in [BUFFY-2.0.md](BUFFY-2.0.md). Read it with this file.
+
 ---
 
 ## 0. Hard rules
