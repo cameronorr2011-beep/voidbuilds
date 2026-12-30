@@ -858,13 +858,108 @@ Rules for hyperrealism:
 
 ---
 
-## 19. Ask questions (added 2026-12-29)
+## 19. Ask questions (added 2026-12-29, updated by section 20)
 
 When a request is unclear, or has a choice that is Cameron's to make (his taste,
 his money, his accounts), ask him a short question before you guess or start.
 
-- **One question at most.** Put everything missing in it. Never ask for what
-  you can find out yourself.
+- **Ask questions when the request is unclear.** One question is fine, and a
+  short numbered list is allowed when several answers are needed. Put
+  everything missing in it. Never ask for what you can find out yourself.
 - **Ask only when the answer changes what you build.** Otherwise pick the
   sensible option and say what you picked.
 - **Never ask for passwords, keys or 2FA codes in chat.**
+
+---
+
+## 20. Realism, testing loops, speed and reach (added 2026-12-29)
+
+Goal: AI video and websites must survive a close look, and a render is only one
+part of the job. Detail, testing, speed, sound and reach all count.
+
+### A. Why AI visuals look fake, and the fix for each
+
+- **Lack of texture.** Use real scanned PBR textures (Poly Haven, ambientCG,
+  scanned assets in `C:\Assets` / `.assets/`). Add imperfection maps: dust,
+  fingerprints, scratches, micro-variation in roughness.
+- **Overshine.** Plastic-looking specular. Add surface grime and uneven wear,
+  and break up reflections.
+- **Uniform color.** Add color variation, light temperature contrast, film
+  grain, lens vignette, chromatic aberration, slight motion blur and depth of
+  field. Avoid perfectly even lighting; use motivated practical lights.
+- **Other tells to kill:** perfect symmetry, too-clean edges, repeated
+  instances, floating objects, no contact shadows, static crowds, smooth water
+  with frozen ripples.
+- **Photo-reference check.** Before rendering, list 5 real-life details a camera
+  would see in that shot (dust, seam lines, condensation, fabric weave,
+  stains). The render is not done until those show.
+
+### B. The recursive test loop (video and websites)
+
+An agent must judge its own output before calling it done, then fix and test
+again, up to 3 rounds.
+
+- **Websites.** Drive the real page with a browser automation tool like
+  Playwright MCP (`github.com/microsoft/playwright-mcp`) or the Chrome DevTools
+  MCP. Click every button, submit every form, resize to phone and desktop,
+  check console errors, broken links, slow loads, and take screenshots of each
+  state. Fix, retest, record the pass/fail list.
+- **Videos.** Take ffmpeg frame grabs and contact sheets every 2 to 4 seconds
+  and view them with a vision model. Check motion heatmaps (no still shot), a
+  Whisper round-trip for every spoken line, loudness (-14 LUFS), face and hand
+  artifacts, and the 5-detail realism check above. Fix the failing shot,
+  rerender only that shot, retest.
+- Always record what failed and what changed between rounds.
+
+### C. Speed without losing quality (free and open source only)
+
+- **Diffusion (image and video, ComfyUI or diffusers):** SageAttention
+  (`github.com/thu-ml/SageAttention`) for faster attention with almost no
+  quality change; TeaCache or FBCache step caching for video models (Wan,
+  Hunyuan); FP8 quantized checkpoints; `torch.compile`; xformers. Use quick
+  low-step previews to check a look before the full render.
+- **3D (Blender Cycles):** GPU rendering, adaptive sampling, OptiX or OIDN
+  denoiser, persistent data. Render one hero frame at full quality first, then
+  low-res draft animations, and only the final at full settings.
+- **Audio:** faster-whisper for speech, Demucs for stems.
+- **Rule:** never trade detail for speed. If a speedup changes visible quality,
+  leave it out and say so.
+
+### D. Audio listening for agents
+
+Agents must actually hear the work, not just count numbers.
+
+- **Speech:** faster-whisper to recover every line and check timing.
+- **Music and sound:** an audio-language model to judge mood, mix and fit (for
+  example Qwen2-Audio or Qwen3-Omni on Kaggle), CLAP embeddings for "does this
+  sound like the brief", a spectrogram image the vision model can read, and
+  Demucs stems to check vocal vs beat balance. Add LUFS loudness and true-peak
+  checks. State plainly when no ear-app output was available and the check was
+  indirect.
+
+### E. Trending songs and audio
+
+- **For posts:** prefer the platform's own trending audio library (Instagram
+  in-app audio, YouTube Shorts sounds, TikTok Commercial Music Library),
+  because reach is tied to it. That choice is made when posting, so ask Cameron
+  before posting.
+- **For local use:** yt-dlp and ffmpeg can fetch a track from a link Cameron
+  provides for editing, analysis and stems. Use only audio that is licensed or
+  permitted for the use; when unsure, say so and pick a trending or cleared
+  track instead. Never claim a track is cleared when it is not. Keep a note in
+  the repo of the song title, artist and source link for each video.
+
+### F. Reach, not just rendering
+
+Every finished video also gets a hook in the first 3 seconds, a strong title
+and thumbnail, a caption with the real keywords, hashtags that fit, a question
+at the end to drive comments, and a posting time picked for the audience. Check
+against real search interest (Google Trends, YouTube search suggest) where it
+is free to do so.
+
+### G. Q&A
+
+This overrides section 19's "one question at most". Agents may ask Cameron as
+many questions as they need, grouped in one short list, before or during the
+work. Still never ask what they can find out themselves, and never ask for
+passwords, keys or 2FA codes in chat.
