@@ -1269,6 +1269,14 @@ Every agent chat must read and follow this checklist for Cameron's video work.
   quality is wanted. Do not wait for a second message.
 - **Repeat Cameron's no list in every brief:** no synthetic music, no flat
   colour, no overshine, no flat detail.
+- **Show real physics in every scene.** Every 3D or animated scene needs real
+  physics and motion, not still or rigid objects. Use wind where it fits:
+  cloth, hair, flags, banners, trees, grass, paper, dust, rain slant, steam
+  and smoke drift. Also show gravity, weight and inertia, objects settling,
+  cables and hoses swaying, water ripples and splashes, fan blades spinning,
+  and soft shadows moving with light. Use simulation or physically based
+  animation, not static props. Check the motion in the test loop before the
+  full render.
 
 ### Tools
 
