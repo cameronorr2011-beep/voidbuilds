@@ -855,3 +855,16 @@ Rules for hyperrealism:
   photographic light. No cartoon, no flat illustration.
 - **Record it.** Put the shot list, tools used, samples and render times in
   that video's `README.md`.
+
+---
+
+## 19. Ask questions (added 2026-12-29)
+
+When a request is unclear, or has a choice that is Cameron's to make (his taste,
+his money, his accounts), ask him a short question before you guess or start.
+
+- **One question at most.** Put everything missing in it. Never ask for what
+  you can find out yourself.
+- **Ask only when the answer changes what you build.** Otherwise pick the
+  sensible option and say what you picked.
+- **Never ask for passwords, keys or 2FA codes in chat.**
