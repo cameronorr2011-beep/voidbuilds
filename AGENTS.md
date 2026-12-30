@@ -821,6 +821,22 @@ Notes:
   run a kernel. Use Kaggle when a kernel can be pushed there.
 - Full setup notes and timings: `music/MUSIC-SETUP.md` (website repo).
 
+### GPU fallback: Google Colab
+
+- **Order:** use Kaggle first when a kernel can be pushed. If Kaggle cannot
+  create or run a kernel, or has no GPU free, use Google Colab with its free
+  T4 GPU.
+- **Use Colab for GPU-heavy renders and training:** Blender Cycles renders,
+  diffusion/ComfyUI, image and video models, audio models. This applies to
+  video and 3D work. NeuroML training still prefers Kaggle.
+- **From a cloud chat, no browser:** create a Colab notebook or run a script
+  on a Colab runtime through the Colab API, or push it as a Kaggle-style
+  notebook. If Google sign-in blocks this, save the notebook in the project
+  and ask Cameron to press **Run all** once. Opening Colab and approving the
+  runtime needs Cameron's Google sign-in; an agent cannot do that step.
+- **CPU renders are the last resort.** Few samples plus denoise gives blurred,
+  plastic-looking results. Use a GPU fallback before you ship a CPU render.
+
 ---
 
 ## 18. Hyperrealism tools for images and video (added 2026-12-29)
@@ -835,8 +851,8 @@ Tools Cameron picked (2026-12-29). All are free and open, with no paid API key:
    Blender Cycles, HDRI world lighting, PBR materials from the 4.5 GB asset
    library (sections 14 and 15), real depth of field, motion blur, and 256 or
    more samples with denoise. Best for controllable 3D worlds: rooms, beds,
-   farms, reactors, product shots. Render on a Kaggle T4 GPU when one is
-   available.
+   farms, reactors, product shots. Render on Kaggle first, then Google Colab
+   as the GPU fallback (section 17).
 2. **ComfyUI MCP** (`github.com/artokun/comfyui-mcp`): local-first MCP server
    that drives ComfyUI, for Flux and other open image and video models. Best
    for texture passes, stills, inpainting and image-to-video.
