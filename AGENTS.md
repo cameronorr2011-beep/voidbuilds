@@ -1239,3 +1239,45 @@ hyperframes.
   Then open `http://localhost:8080` and load a model. Cloud note: works on a
   CPU-only cloud VM, but large models need RAM or a GPU; local hardware is
   faster.
+
+---
+
+## 22. Video prompt, tool and view checklist (added 2026-12-30)
+
+Every agent chat must read and follow this checklist for Cameron's video work.
+
+### Prompting
+
+- **Name the subject and the exact first 3 seconds.** Say what is on screen
+  and what happens in the hook, not a vague mood.
+- **Send 2 or 3 reference links.** Say which part to copy from each: format,
+  pace or look. Do not send links with no note.
+- **Put numbers in the brief.** Give the length, the ending and what must be on
+  screen. Do not leave these open.
+- **Get one still frame first.** Ask for a still of the final look before the
+  full render. Check it before you render the video.
+- **State the effort level in the first message.** Write "max effort" when high
+  quality is wanted. Do not wait for a second message.
+- **Repeat Cameron's no list in every brief:** no synthetic music, no flat
+  colour, no overshine, no flat detail.
+
+### Tools
+
+- **Trending audio is the weak spot.** Fix it first when a video has no sound
+  or the wrong sound.
+- **When web search is down, use the Shorts app.** Take 3 trending sound names
+  from the Shorts app and have the agent fetch those tracks by name.
+- **Record what worked in AGENTS.md.** After a run, write down which tool or
+  path worked last time so the next chat uses it.
+- **Do not rebuild assets that are already in the asset library.** Reuse them.
+  If an asset is missing, add it to the asset library manifest.
+
+### Views
+
+- **One channel per audience.** Algae films and AI tool films do not share a
+  feed. Give each audience its own channel.
+- **Post as a numbered series.** Number each part so viewers can follow it.
+- **Post the same short to TikTok and Reels.** Do not post it on only one.
+- **After a day, check how long people watch.** If they leave in the first 3
+  seconds, remake that hook first.
+- **Answer every comment in the first hour.** Pin one question to the top.
