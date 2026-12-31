@@ -1298,3 +1298,35 @@ Every agent chat must read and follow this checklist for Cameron's video work.
 - **After a day, check how long people watch.** If they leave in the first 3
   seconds, remake that hook first.
 - **Answer every comment in the first hour.** Pin one question to the top.
+
+---
+
+## 24. CadQuery and the CAD skill for 3D-printed parts (added 2026-12-31)
+
+CadQuery is a free Python CAD library (`CadQuery/cadquery`). It builds exact
+3D models in code and exports STEP and STL files ready for 3D printing.
+
+The paired agent skill is `flowful-ai/cad-skill`. It gives an agent a workflow
+for designing functional printed parts: dimensions, tolerances, fits and print
+orientation.
+
+Install: `pip install cadquery`. Use a local folder or `--user`. Never use apt.
+It works headless in cloud chats and on CameronPC.
+
+Use it for Orr Biologicals and Algaephyte printed parts, for example the
+3D-printed brackets for the 2 in acrylic tube and the 12V LED strip on the
+drop-in photobioreactor, and sensor box mounts.
+
+Minimal example:
+
+```python
+import cadquery as cq
+
+result = cq.Workplane("XY").box(40, 20, 5).edges("|Z").fillet(2)
+result.val().exportStl("bracket.stl")
+result.val().exportStep("bracket.step")
+```
+
+Keep every design parametric (dimensions in mm as named variables) and check it
+before printing: confirm the dimensions are in mm and verify the STL is
+watertight.
